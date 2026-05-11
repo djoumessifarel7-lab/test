@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DJOUMESSI — Plateforme de Gestion des Besoins</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-boxes-stacked"></i></span>
+        <span class="logo-text">DJOUMESSI</span>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav-link active">Accueil</a>
+        <a href="#besoins" class="nav-link">Besoins</a>
+        <a href="#catalogue" class="nav-link">Catalogue</a>
+        <a href="#commandes" class="nav-link">Commandes</a>
+        <a href="#fournisseurs" class="nav-link">Fournisseurs</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-notif" id="btnNotif"><i class="fa-regular fa-bell"></i><span class="badge" id="notifBadge">0</span></button>
+        <button class="btn-primary" onclick="openModal('modalBesoin')"><i class="fa-solid fa-plus"></i> Nouveau Besoin</button>
+        <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge"><i class="fa-solid fa-star"></i> Plateforme N°1 au Cameroun</div>
+      <h1 class="hero-title">Gérez vos besoins,<br/><span class="gradient-text">commandez intelligemment</span></h1>
+      <p class="hero-sub">DJOUMESSI recense les besoins de votre entreprise et vous connecte aux meilleurs fournisseurs avec des prix compétitifs et des produits de qualité.</p>
+      <div class="hero-cta">
+        <button class="btn-primary btn-lg" onclick="openModal('modalBesoin')"><i class="fa-solid fa-clipboard-list"></i> Déclarer un besoin</button>
+        <button class="btn-outline btn-lg" onclick="scrollTo('catalogue')"><i class="fa-solid fa-store"></i> Voir le catalogue</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="320">0</span><span class="stat-label">Besoins recensés</span></div>
+        <div class="stat"><span class="stat-num" data-target="48">0</span><span class="stat-label">Fournisseurs actifs</span></div>
+        <div class="stat"><span class="stat-num" data-target="1200">0</span><span class="stat-label">Commandes passées</span></div>
+        <div class="stat"><span class="stat-num" data-target="98">0</span><span class="stat-label">% Satisfaction</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card card-1">
+        <i class="fa-solid fa-check-circle"></i>
+        <div>
+          <strong>Besoin validé</strong>
+          <small>Ordinateurs HP — 10 unités</small>
+        </div>
+      </div>
+      <div class="floating-card card-2">
+        <i class="fa-solid fa-truck-fast"></i>
+        <div>
+          <strong>Livraison en cours</strong>
+          <small>Mobilier bureau — Fournisseur KAMGA</small>
+        </div>
+      </div>
+      <div class="floating-card card-3">
+        <i class="fa-solid fa-tags"></i>
+        <div>
+          <strong>Meilleur prix</strong>
+          <small>Économisez jusqu'à 35%</small>
+        </div>
+      </div>
+      <div class="dashboard-preview">
+        <div class="dp-header"><span></span><span></span><span></span></div>
+        <div class="dp-bars">
+          <div class="dp-bar" style="height:60%"><span>Jan</span></div>
+          <div class="dp-bar" style="height:80%"><span>Fév</span></div>
+          <div class="dp-bar" style="height:50%"><span>Mar</span></div>
+          <div class="dp-bar" style="height:90%"><span>Avr</span></div>
+          <div class="dp-bar" style="height:70%"><span>Mai</span></div>
+          <div class="dp-bar active" style="height:100%"><span>Jun</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BESOINS -->
+  <section class="section" id="besoins">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Gestion des Besoins</span>
+        <h2>Besoins de l'Entreprise</h2>
+        <p>Suivez en temps réel tous les besoins déclarés par vos équipes</p>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-wrap">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="searchBesoin" placeholder="Rechercher un besoin..." oninput="filterBesoins()"/>
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all" onclick="setFilter(this,'all')">Tous</button>
+          <button class="filter-tab" data-filter="en-attente" onclick="setFilter(this,'en-attente')">En attente</button>
+          <button class="filter-tab" data-filter="approuve" onclick="setFilter(this,'approuve')">Approuvés</button>
+          <button class="filter-tab" data-filter="commande" onclick="setFilter(this,'commande')">Commandés</button>
+          <button class="filter-tab" data-filter="livre" onclick="setFilter(this,'livre')">Livrés</button>
+        </div>
+        <button class="btn-primary" onclick="openModal('modalBesoin')"><i class="fa-solid fa-plus"></i> Ajouter</button>
+      </div>
+
+      <div class="besoins-grid" id="besoinsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="section section-dark" id="catalogue">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">Catalogue Produits</span>
+        <h2>Produits Disponibles</h2>
+        <p>Sélectionnez des produits de qualité à prix abordable</p>
+      </div>
+      <div class="cat-filters">
+        <button class="cat-btn active" onclick="filterCatalogue(this,'all')">Tout</button>
+        <button class="cat-btn" onclick="filterCatalogue(this,'informatique')"><i class="fa-solid fa-laptop"></i> Informatique</button>
+        <button class="cat-btn" onclick="filterCatalogue(this,'mobilier')"><i class="fa-solid fa-chair"></i> Mobilier</button>
+        <button class="cat-btn" onclick="filterCatalogue(this,'fourniture')"><i class="fa-solid fa-pen"></i> Fournitures</button>
+        <button class="cat-btn" onclick="filterCatalogue(this,'equipement')"><i class="fa-solid fa-toolbox"></i> Équipement</button>
+        <button class="cat-btn" onclick="filterCatalogue(this,'consommable')"><i class="fa-solid fa-box"></i> Consommables</button>
+      </div>
+      <div class="catalogue-grid" id="catalogueGrid"></div>
+    </div>
+  </section>
+
+  <!-- COMMANDES -->
+  <section class="section" id="commandes">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Suivi des Commandes</span>
+        <h2>Mes Commandes</h2>
+        <p>Suivez l'état de toutes vos commandes en temps réel</p>
+      </div>
+      <div class="commandes-table-wrap">
+        <table class="commandes-table" id="commandesTable">
+          <thead>
+            <tr>
+              <th>N° Commande</th>
+              <th>Produit</th>
+              <th>Fournisseur</th>
+              <th>Quantité</th>
+              <th>Montant</th>
+              <th>Date</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="commandesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOURNISSEURS -->
+  <section class="section section-alt" id="fournisseurs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nos Partenaires</span>
+        <h2>Fournisseurs de Confiance</h2>
+        <p>Des partenaires sélectionnés pour leur sérieux, leurs prix et la qualité de leurs produits</p>
+      </div>
+      <div class="fournisseurs-grid" id="fournisseursGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Nous Contacter</span>
+        <h2>Parlons de vos besoins</h2>
+        <p>Notre équipe est disponible pour vous accompagner</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <div class="contact-item"><i class="fa-solid fa-location-dot"></i><div><strong>Adresse</strong><span>Akwa, Douala, Cameroun</span></div></div>
+          <div class="contact-item"><i class="fa-solid fa-phone"></i><div><strong>Téléphone</strong><span>+237 691 234 567</span></div></div>
+          <div class="contact-item"><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><span>contact@djoumessi.cm</span></div></div>
+          <div class="contact-item"><i class="fa-solid fa-clock"></i><div><strong>Horaires</strong><span>Lun–Ven : 08h–18h</span></div></div>
+        </div>
+        <form class="contact-form" onsubmit="submitContact(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Nom complet</label><input type="text" placeholder="Votre nom" required/></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="votre@email.com" required/></div>
+          </div>
+          <div class="form-group"><label>Sujet</label><input type="text" placeholder="Objet de votre message" required/></div>
+          <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Décrivez votre besoin..." required></textarea></div>
+          <button type="submit" class="btn-primary btn-full"><i class="fa-solid fa-paper-plane"></i> Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><span class="logo-icon"><i class="fa-solid fa-boxes-stacked"></i></span><span class="logo-text">DJOUMESSI</span></div>
+          <p>La plateforme de gestion des besoins et de commande qui connecte votre entreprise aux meilleurs fournisseurs.</p>
+          <div class="socials">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Plateforme</h4><a href="#besoins">Déclarer un besoin</a><a href="#catalogue">Catalogue produits</a><a href="#commandes">Suivi commandes</a><a href="#fournisseurs">Fournisseurs</a></div>
+        <div class="footer-col"><h4>Entreprise</h4><a href="#">À propos</a><a href="#">Notre mission</a><a href="#">Rejoindre l'équipe</a><a href="#">Blog</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="#">FAQ</a><a href="#">Documentation</a><a href="#contact">Contactez-nous</a><a href="#">Conditions d'utilisation</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 DJOUMESSI. Tous droits réservés.</span>
+        <span>Made with <i class="fa-solid fa-heart"></i> au Cameroun</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL BESOIN -->
+  <div class="modal-overlay" id="modalBesoin">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-clipboard-list"></i> Déclarer un Besoin</h3>
+        <button class="modal-close" onclick="closeModal('modalBesoin')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="formBesoin" onsubmit="submitBesoin(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Nom du produit *</label><input type="text" id="b_produit" placeholder="Ex: Ordinateurs portables" required/></div>
+            <div class="form-group"><label>Catégorie *</label>
+              <select id="b_categorie" required>
+                <option value="">Choisir...</option>
+                <option value="informatique">Informatique</option>
+                <option value="mobilier">Mobilier de bureau</option>
+                <option value="fourniture">Fournitures de bureau</option>
+                <option value="equipement">Équipement</option>
+                <option value="consommable">Consommables</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Quantité *</label><input type="number" id="b_quantite" min="1" placeholder="Ex: 10" required/></div>
+            <div class="form-group"><label>Urgence</label>
+              <select id="b_urgence">
+                <option value="normale">Normale</option>
+                <option value="urgent">Urgent</option>
+                <option value="critique">Critique</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Budget estimé (FCFA)</label><input type="number" id="b_budget" placeholder="Ex: 500000"/></div>
+          <div class="form-group"><label>Description / Spécifications</label><textarea id="b_description" rows="3" placeholder="Décrivez précisément le besoin, les caractéristiques souhaitées..."></textarea></div>
+          <div class="form-group"><label>Demandeur *</label><input type="text" id="b_demandeur" placeholder="Votre nom et département" required/></div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" onclick="closeModal('modalBesoin')">Annuler</button>
+            <button type="submit" class="btn-primary"><i class="fa-solid fa-save"></i> Enregistrer le besoin</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL COMMANDE -->
+  <div class="modal-overlay" id="modalCommande">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-cart-shopping"></i> Passer une Commande</h3>
+        <button class="modal-close" onclick="closeModal('modalCommande')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="commandeProductInfo" class="commande-product-info"></div>
+        <form id="formCommande" onsubmit="submitCommande(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Quantité *</label><input type="number" id="c_quantite" min="1" value="1" required/></div>
+            <div class="form-group"><label>Fournisseur *</label>
+              <select id="c_fournisseur" required>
+                <option value="">Choisir un fournisseur...</option>
+                <option value="KAMGA Tech">KAMGA Tech Solutions</option>
+                <option value="MBALLA Fournitures">MBALLA Fournitures</option>
+                <option value="ESSOMBA Office">ESSOMBA Office</option>
+                <option value="NDJOCK Équipements">NDJOCK Équipements</option>
+                <option value="TAGNE Distribution">TAGNE Distribution</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Mode de livraison</label>
+            <select id="c_livraison">
+              <option value="standard">Standard (5–7 jours)</option>
+              <option value="express">Express (2–3 jours)</option>
+              <option value="retrait">Retrait en agence</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Note / Instructions spéciales</label><textarea id="c_note" rows="2" placeholder="Précisions sur la commande..."></textarea></div>
+          <div class="form-group"><label>Adresse de livraison</label><input type="text" id="c_adresse" placeholder="Ex: Rue Joss, Douala"/></div>
+          <div class="modal-footer">
+            <button type="button" class="btn-outline" onclick="closeModal('modalCommande')">Annuler</button>
+            <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Confirmer la commande</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL FOURNISSEUR -->
+  <div class="modal-overlay" id="modalFournisseur">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="fournisseurModalTitle"><i class="fa-solid fa-store"></i> Détail Fournisseur</h3>
+        <button class="modal-close" onclick="closeModal('modalFournisseur')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="fournisseurModalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
